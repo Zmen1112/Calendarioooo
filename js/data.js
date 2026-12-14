@@ -13,17 +13,17 @@ window.DAYS = [
   ["Polvo facial Raquel tono Cappuccino", "Un básico para sumar a tu neceser.", "Polvo facial Raquel en tono Cappuccino, referencia de tono 4.", "img/producto-11.jpg"],
   ["Iluminador Sheen Glow MYK tono 02", "Un destello para completar tu maquillaje.", "Iluminador Sheen Glow de MYK, tono 02.", "img/producto-12.jpg"],
   ["Kit de brochas MYK (5 piezas)", "Herramientas nuevas para tu rutina.", "Set de cinco brochas de maquillaje de la línea MYK.", "img/producto-13.jpg"],
-  ["Primer Hi Zis HZ412", "Prepara tu look desde el primer paso.", "Primer de maquillaje Hi Zis, referencia HZ412.", "img/producto-14.jpg"],
+  ["Máscara de pestañas Bumelaya", "Realza tus pestañas con un toque de negro.", "Máscara negra para pestañas Bumelaya.", "img/dia14-mascara-bumelaya.avif"],
   ["Mascarilla facial de aloe (3 pasos)", "Un momento de cuidado para ti.", "Mascarilla facial de aloe de tres pasos, modelo BQY8236.", "img/producto-15.jpg"],
-  ["Primer en gel MYK1010", "Una base para comenzar tu maquillaje.", "Primer en gel de la línea MYK, referencia 1010.", "img/producto-16.jpg"],
-  ["Sombra MYK-6124", "Un poco de color para jugar con tu estilo.", "Sombra de maquillaje para ojos de la línea MYK, referencia 6124.", "img/producto-17.jpg"],
-  ["Set de brochas MYK (10 piezas)", "Más herramientas para probar nuevos looks.", "Set de diez brochas MYK para maquillaje.", "img/producto-18.jpg"],
-  ["Humide Serum Blush - tono Rouse", "Color en un formato ligero.", "Rubor líquido tipo sérum de la línea Humide, tono Rouse.", "img/producto-19.jpg"],
+  ["Set de borlas Sagui para maquillaje", "Aplica y difumina tu maquillaje fácilmente.", "Tres cajitas Sagui con borlas suaves para aplicar y difuminar maquillaje.", "img/dia16-esponjas-sagui.webp"],
+  ["Set de 6 balacas con diseños divertidos", "Una balaca suave para cada ocasión.", "Seis balacas de peluche con diseños de frutas y personajes.", "img/dia17-balacas-disenos.webp"],
+  ["Paquete de moñitas elásticas pequeñas", "Colores básicos para recoger tu cabello.", "Paquete surtido de moñitas elásticas pequeñas en negro y beige.", "img/dia18-monas-pequenas.webp"],
+  ["Hamburguesa Rocky-Dob", "Una hamburguesa contundente para disfrutar.", "Hamburguesa con carne, queso, tocineta y vegetales.", "img/dia19-hamburguesa-rocky-dob.jpg"],
   ["Corrector líquido MYK-6179", "Un básico para completar tu neceser.", "Corrector líquido de la línea MYK, referencia 6179.", "img/producto-20.jpg"],
-  ["Goma para pestañas MYK-6143", "Un detalle para completar tu rutina de ojos.", "Adhesivo para pestañas de la línea MYK, referencia 6143.", "img/producto-21.jpg"],
-  ["Fijador Finish MYK-6171", "El paso final para preparar tu maquillaje.", "Fijador Finish de la línea MYK, referencia 6171.", "img/producto-22.jpg"],
+  ["Gomitas Trolli Mega XXL", "Una sorpresa dulce y rellena.", "Paquete de gomitas Trolli Mega XXL rellenas, contenido neto de 84 g.", "img/dia21-trolli-mega-xxl.webp"],
+  ["Chocolate Hershey's con leche", "Un clásico para disfrutar algo dulce.", "Barra Hershey's Milk Chocolate, contenido neto de 43 g.", "img/dia22-hersheys.webp"],
   ["Polvo compacto MYK-8032", "Un básico compacto para llevar contigo.", "Polvo compacto de la línea MYK, referencia 8032.", "img/producto-23.jpg"],
-  ["Lip Gloss Tipsy MYK-6234", "Un último toque de brillo para cerrar el calendario.", "Brillo labial Tipsy de la línea MYK, referencia 6234.", "img/producto-24.jpg"]
+  ["Almohadilla térmica eléctrica", "Calor cómodo para el abdomen.", "Almohadilla eléctrica con banda ajustable y control digital, para aplicar calor en el abdomen.", "img/dia24-almohadilla-electrica.webp"]
 ];
 
-window.EMOJIS = ['🧻','👜','✨','👁️','🌸','💄','💋','🍯','💄','🌺','🪞','✨','🖌️','🧴','🧖','🧴','🎨','🖌️','💧','🧴','👁️','💦','🪞','💋'];
+window.EMOJIS = ['🧻','👜','✨','👁️','🌸','💄','💋','🍯','💄','🌺','🪞','✨','🖌️','👁️','🧖','🧽','🧸','🎀','🍔','🧴','🍬','🍫','🪞','♨️'];

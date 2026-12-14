@@ -72,6 +72,18 @@
     <span class="badge hidden" id="bd">Modo administrador</span>
     <div class="progress"><i id="pb"></i></div>
     <div class="ptxt" id="pt"></div>
+    <div class="music-controls">
+      <label class="l" for="musicTrack">Música</label>
+      <select id="musicTrack" aria-label="Elegir canción">
+        <option value="first-time">The First Time — Damiano David</option>
+        <option value="nina-primavera">Niña Primavera — Nasa Histoires</option>
+        <option value="me-and-you">Me and You — Cold Hart &amp; Lil Peep</option>
+      </select>
+      <button class="btn p" id="musicToggle" type="button" aria-pressed="false">♫ Activar música</button>
+      <a class="btn" id="musicLink" href="https://www.youtube.com/watch?v=n1Hzf_is8tI" target="_blank" rel="noopener">Abrir canción completa en YouTube</a>
+    </div>
+    <p class="ptxt" id="musicStatus" role="status" aria-live="polite">Activa la música y pulsa Play para escuchar la canción completa. Si no carga aquí, ábrela en YouTube.</p>
+    <div class="music-player hidden" id="musicPlayer"></div>
   </header>
   <main><div class="grid" id="gd"></div></main>
   <footer>«Lo bello también se espera.»</footer>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" rx="44" fill="#fff7f8"/>
+  <ellipse cx="400" cy="415" rx="270" ry="210" fill="#f6a6b7"/>
+  <ellipse cx="400" cy="415" rx="220" ry="160" fill="#fff"/>
+  <rect x="155" y="320" width="490" height="190" rx="95" fill="#e77a94"/>
+  <rect x="335" y="500" width="130" height="150" rx="65" fill="#d94f70"/>
+  <path d="M400 470v180" stroke="#b9345a" stroke-width="18" stroke-linecap="round"/>
+  <rect x="285" y="645" width="230" height="58" rx="29" fill="#b9345a"/>
+  <circle cx="510" cy="674" r="12" fill="#fff"/>
+  <circle cx="400" cy="380" r="45" fill="#ffd9e2"/>
+  <path d="M400 350c-18 31-18 48 0 62 18-14 18-31 0-62z" fill="#e77a94"/>
+  <text x="400" y="155" text-anchor="middle" font-family="Arial" font-size="58" font-weight="700" fill="#b9345a">ALMOHADILLA</text>
+  <text x="400" y="220" text-anchor="middle" font-family="Arial" font-size="38" fill="#c95e78">CALOR PARA CÓLICOS</text>
+</svg>

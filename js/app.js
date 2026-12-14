@@ -2,6 +2,23 @@ const $ = id => document.getElementById(id);
 const PRESETS = ['#c4122f','#e11d48','#9f1239','#b45309','#7c3aed','#0f766e','#e5e5e5'];
 const YEAR = CONFIG.YEAR || new Date().getFullYear();
 const MONTH = CONFIG.MONTH;
+const MUSIC_TRACKS = {
+  'first-time': {
+    title: 'The First Time — Damiano David',
+    videoId: 'n1Hzf_is8tI',
+    link: 'https://www.youtube.com/watch?v=n1Hzf_is8tI'
+  },
+  'nina-primavera': {
+    title: 'Niña Primavera — Nasa Histoires',
+    videoId: 'wS_xkghTrOg',
+    link: 'https://www.youtube.com/watch?v=wS_xkghTrOg'
+  },
+  'me-and-you': {
+    title: 'Me and You — Cold Hart & Lil Peep',
+    videoId: 'uFloXhFcsNE',
+    link: 'https://www.youtube.com/watch?v=uFloXhFcsNE'
+  }
+};
 
 let role = null;            // 'admin' | 'user'
 let C = {days:{}, album:[]}; // contenido (lo que ve el invitado / borrador del admin)
@@ -52,8 +69,55 @@ function start(r){
 const savePrefs = () => lsSet('cadv_prefs_'+role, P);
 const saveDraft = () => lsSet('cadv_draft', C);
 
+/* ---------- música ---------- */
+let musicPlayerOpen = false;
+const musicToggle = $('musicToggle');
+const musicTrack = $('musicTrack');
+const musicStatus = $('musicStatus');
+const musicLink = $('musicLink');
+const musicPlayer = $('musicPlayer');
+
+function syncMusicControls(){
+  musicToggle.textContent = musicPlayerOpen ? '♫ Desactivar música' : '♫ Activar música';
+  musicToggle.setAttribute('aria-pressed', String(musicPlayerOpen));
+  musicLink.href = MUSIC_TRACKS[musicTrack.value].link;
+}
+function activateMusic(){
+  const track = MUSIC_TRACKS[musicTrack.value];
+  const player = document.createElement('iframe');
+  player.title = 'Reproductor de YouTube: '+track.title;
+  player.src = 'https://www.youtube-nocookie.com/embed/'+track.videoId+'?rel=0';
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  player.allowFullscreen = true;
+  musicPlayer.replaceChildren(player);
+  musicPlayer.classList.remove('hidden');
+  musicPlayerOpen = true;
+  syncMusicControls();
+  musicStatus.textContent = 'Pulsa Play para escuchar la canción completa en YouTube.';
+}
+function stopMusic(){
+  musicPlayer.replaceChildren();
+  musicPlayer.classList.add('hidden');
+  musicPlayerOpen = false;
+  syncMusicControls();
+  musicStatus.textContent = 'Música desactivada.';
+}
+musicToggle.onclick = () => musicPlayerOpen ? stopMusic() : activateMusic();
+musicTrack.onchange = () => {
+  syncMusicControls();
+  if(musicPlayerOpen) activateMusic();
+  else musicStatus.textContent = 'Elige una canción y activa la música para escucharla.';
+};
+syncMusicControls();
+
 /* ---------- datos de un día ---------- */
-function day(n){ const d = DAYS[n-1]; return Object.assign({title:d[0],phrase:d[1],desc:d[2],img:d[3]||''}, C.days[n]||{}) }
+function day(n){
+  const row = DAYS[n-1] || [];
+  const d = Object.assign({title:row[0]||'',phrase:row[1]||'',desc:row[2]||'',img:row[3]||''}, C.days[n]||{});
+  d.empty = !(d.title || d.phrase || d.desc || d.img);
+  return d;
+}
 function unlocked(n){ return P.all || new Date() >= new Date(YEAR, MONTH, n) }
 
 /* ---------- tema ---------- */
@@ -83,7 +147,8 @@ function render(){
   for(let n=1;n<=24;n++){
     const u=unlocked(n), o=P.opened[n], d=day(n), b=document.createElement('button');
     b.className='box '+(!u?'locked':o?'opened':'ready'); b.style.animationDelay=(n*30)+'ms';
-    b.innerHTML=(o&&d.img?'<div class="thumb" style="background-image:url(\''+esc(d.img)+'\')"></div>':'')+'<span class="mon">Dic</span><span class="num">'+n+'</span><span class="lock">'+(!u?'🔒':o?EMOJIS[n-1]:'🎁')+'</span>';
+    const icon = !u ? '🔒' : d.empty ? '' : o ? EMOJIS[n-1] : '🎁';
+    b.innerHTML=(o&&d.img?'<div class="thumb" style="background-image:url(\''+esc(d.img)+'\')"></div>':'')+'<span class="mon">Dic</span><span class="num">'+n+'</span><span class="lock">'+icon+'</span>';
     b.onclick=()=>{
       if(!unlocked(n)){const f=new Date(YEAR,MONTH,n);toast('Se abre el '+n+' de diciembre ('+Math.max(1,Math.ceil((f-new Date())/864e5))+' días)');return}
       if(!P.opened[n]){b.classList.add('flip');setTimeout(()=>{P.opened[n]=1;savePrefs();burst();openDay(n);render();progress()},450)}
@@ -97,9 +162,10 @@ function progress(){const c=Object.keys(P.opened).length;$('pb').style.width=(c/
 /* ---------- ventana del día ---------- */
 function openDay(n,edit){
   const d=day(n), m=$('md');
-  const hero='<div class="hero" style="'+(d.img?'background-image:url(\''+esc(d.img)+'\')':'')+'">'+(d.img?'':EMOJIS[n-1])+'</div>';
+  const hero=d.empty?'':'<div class="hero" style="'+(d.img?'background-image:url(\''+esc(d.img)+'\')':'')+'">'+(d.img?'':EMOJIS[n-1])+'</div>';
+  const details=d.empty?'':'<h2>'+esc(d.title)+'</h2><p class="quote">'+esc(d.phrase)+'</p><p>'+esc(d.desc)+'</p>';
   if(!edit || role!=='admin'){
-    m.innerHTML=hero+'<div class="mb"><div class="date">'+n+' de diciembre</div><h2>'+esc(d.title)+'</h2><p class="quote">'+esc(d.phrase)+'</p><p>'+esc(d.desc)+'</p><div class="row">'+(role==='admin'?'<button class="btn" id="ed">✎ Editar</button>':'')+'<button class="btn p" id="ok">Cerrar</button></div></div>';
+    m.innerHTML=hero+'<div class="mb"><div class="date">'+n+' de diciembre</div>'+details+'<div class="row">'+(role==='admin'?'<button class="btn" id="ed">✎ Editar</button>':'')+'<button class="btn p" id="ok">Cerrar</button></div></div>';
     if(role==='admin') $('ed').onclick=()=>openDay(n,true);
     $('ok').onclick=closeOv;
   } else {
@@ -153,13 +219,20 @@ $('rs').onclick=()=>{ if($('rs').dataset.c!=='1'){$('rs').dataset.c='1';$('rs').
   try{localStorage.removeItem('cadv_draft')}catch(e){} location.reload() };
 
 /* ---------- efectos ---------- */
-const cv=$('fx'),cx=cv.getContext('2d');let petals=[],bursts=[];
+const cv=$('fx'),cx=cv.getContext('2d');let petals=[],bursts=[],ripples=[];
 function rs(){cv.width=innerWidth;cv.height=innerHeight} rs(); addEventListener('resize',rs);
 for(let i=0;i<28;i++)petals.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:2+Math.random()*4,v:.3+Math.random()*.7,s:Math.random()*6,w:.5+Math.random()});
 function burst(){for(let i=0;i<60;i++)bursts.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:(Math.random()-.8)*12,r:3+Math.random()*4,l:1})}
+document.addEventListener('pointerdown',e=>{
+  const target=e.target instanceof Element?e.target:null;
+  if(!target||target.closest('button,a,input,select,textarea,.drawer,.ov')||P&&P.anim===false)return;
+  ripples.push({x:e.clientX,y:e.clientY,r:8,opacity:.65});
+});
 function loop(){
   cx.clearRect(0,0,cv.width,cv.height); cx.fillStyle=(P&&P.accent)||'#c4122f';
   if(P&&P.anim!==false) petals.forEach(p=>{p.y+=p.v;p.s+=.02;p.x+=Math.sin(p.s)*p.w;if(p.y>cv.height+10){p.y=-10;p.x=Math.random()*cv.width}cx.globalAlpha=.35;cx.beginPath();cx.ellipse(p.x,p.y,p.r,p.r*1.7,p.s,0,7);cx.fill()});
+  ripples=ripples.filter(r=>r.opacity>0);
+  ripples.forEach(r=>{cx.globalAlpha=r.opacity;cx.strokeStyle=(P&&P.accent)||'#c4122f';cx.lineWidth=2;cx.beginPath();cx.arc(r.x,r.y,r.r,0,Math.PI*2);cx.stroke();r.r+=2.5;r.opacity-=.025});
   bursts=bursts.filter(b=>b.l>0); bursts.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.35;b.l-=.015;cx.globalAlpha=Math.max(b.l,0);cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill()});
   requestAnimationFrame(loop);
 }
